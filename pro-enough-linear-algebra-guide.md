@@ -1618,7 +1618,7 @@ print(np.linalg.cond(0.1 * np.eye(100))) # 1.0  (perfectly conditioned)
 print(np.linalg.det(0.1 * np.eye(100)))  # 1.00000000000033e-100 (tiny!)
 ```
 
-That last pair is the reason the determinant is a terrible singularity test. $0.1I$ simply shrinks everything by 10; it's as well-behaved as a matrix gets, yet its determinant is $10^{-100}$. The condition number gets it right.
+That last pair is the reason the determinant is a terrible singularity test. $0.1I$ simply shrinks everything by 10; it's as well-behaved as a matrix gets, yet its determinant is $10^{-100}$. The condition number gets it right. (On some NumPy builds, including recent ones on Macs, that `det` line also prints "divide by zero" or "overflow encountered in det" warnings from the underlying LAPACK routine. The answer is still correct; the warnings are one more hint that determinants of large matrices are numerically awkward.)
 
 #### Never Invert to Solve
 
