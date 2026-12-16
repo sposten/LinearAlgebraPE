@@ -2863,3 +2863,5 @@ All numeric answers are checked by `code/answers.py`.
 **§38.** The new user loves movie 1 (action) and dislikes movie 3 (romance), so they sit at the action end of the second taste axis. Movie 2 is the other action film: recommend it, not movie 4.
 
 **§39.** (a) `np.cos(90)` is cosine of 90 *radians*; it prints about `[-0.448, 0.894]`. Use `np.radians(90)`. (b) `*` is elementwise: prints `[[1, 0], [0, 4]]`; use `@`. (c) The integer array truncates 0.5 to 0: `[[0, 2], [3, 4]]`; create it with `dtype=float`.
+
+**§40.** Open-ended. For example, a spreadsheet trend line treats your measurements as vectors $\mathbf{x}$ and $\mathbf{y}$, builds the two-column design matrix $X = [\mathbf{1},\, \mathbf{x}]$, and solves the least-squares problem in Section 24; a photo color filter multiplies each pixel's RGB vector by a $3\times 3$ matrix (Section 9).
