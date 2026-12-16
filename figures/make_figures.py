@@ -73,7 +73,7 @@ def fig_projection():
     arrow(ax, (0, 0), v, BLUE, "v = (3, 1)")
     arrow(ax, (0, 0), w, INK, "w = (1, 2)", label_offset=(-0.4, 0.12))
     arrow(ax, (0, 0), p, RED, "proj = (1.5, 0.5)", label_offset=(-0.2, -0.45))
-    arrow(ax, p, w - p, GREEN, "residual", label_offset=(0.1, -0.5))
+    arrow(ax, p, w - p, GREEN, "residual", label_offset=(0.25, -0.5))
     u = v / np.linalg.norm(v)
     n = np.array([-u[1], u[0]])
     s = 0.15
@@ -86,7 +86,7 @@ F_SHAPE = np.array([[0, 0], [0, 1], [0.6, 1], [0.6, 0.85], [0.15, 0.85], [0.15, 
                     [0.45, 0.6], [0.45, 0.45], [0.15, 0.45], [0.15, 0], [0, 0]]) * 1.4
 
 
-def draw_transformed(ax, M, title):
+def draw_transformed(ax, M, title, lim=2.2):
     for c in np.arange(-2, 3):
         for line in ([[c, -2], [c, 2]], [[-2, c], [2, c]]):
             L = np.array(line, float)
@@ -96,8 +96,8 @@ def draw_transformed(ax, M, title):
     F = F_SHAPE @ M.T
     ax.fill(F[:, 0], F[:, 1], color=RED, alpha=0.85)
     ax.plot(F[:, 0], F[:, 1], color=RED, lw=2.5)   # keeps a collapsed (projected) F visible
-    ax.set_xlim(-2.2, 2.2)
-    ax.set_ylim(-2.2, 2.2)
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
     ax.set_aspect("equal")
     ax.set_xticks([])
     ax.set_yticks([])
@@ -125,8 +125,8 @@ def fig_zoo():
 def fig_order():
     S = np.array([[1.0, 1.0], [0.0, 1.0]])
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.0, 3.2))
-    draw_transformed(a, S @ R(90), "rotate 90°, then shear (S R)")
-    draw_transformed(b, R(90) @ S, "shear, then rotate 90° (R S)")
+    draw_transformed(a, S @ R(90), "rotate 90°, then shear (S R)", lim=2.5)
+    draw_transformed(b, R(90) @ S, "shear, then rotate 90° (R S)", lim=2.5)
     save(fig, "fig04_order")
 
 
@@ -141,8 +141,8 @@ def fig_det():
     ax.fill(P[:, 0], P[:, 1], color=BLUE, alpha=0.25)
     ax.plot(P[:, 0], P[:, 1], color=BLUE)
     ax.text(1.4, 2.1, "area 5", color=BLUE, fontsize=12)
-    for pt in [(2, 1), (3, 4), (1, 3)]:
-        ax.annotate(f"{pt}", pt, textcoords="offset points", xytext=(4, 4), fontsize=10)
+    for pt, off in [((2, 1), (4, 4)), ((3, 4), (4, 4)), ((1, 3), (-34, 4))]:
+        ax.annotate(f"{pt}", pt, textcoords="offset points", xytext=off, fontsize=10)
     save(fig, "fig05_det_area")
 
 
@@ -164,7 +164,7 @@ def fig_three_cases():
         ax.set_xlim(-1, 4)
         ax.set_ylim(-1, 4)
         ax.set_aspect("equal")
-    a.legend(fontsize=8, loc="upper right")
+    a.legend(fontsize=8, loc="upper right", frameon=True, facecolor="white", edgecolor="none", framealpha=0.9)
     save(fig, "fig06_three_cases")
 
 
@@ -212,6 +212,9 @@ def fig_lsq():
 def fig_svd():
     A = np.array([[3.0, 0.0], [4.0, 5.0]])
     U, s, Vt = np.linalg.svd(A)
+    if np.linalg.det(Vt) < 0:      # ensure proper rotations (det = +1) when det(A) > 0
+        Vt[1] *= -1
+        U[:, 1] *= -1
     th = np.linspace(0, 2 * np.pi, 200)
     C = np.vstack([np.cos(th), np.sin(th)])
     stages = [(np.eye(2), "unit circle"), (Vt, "after Vᵀ (rotate)"),
