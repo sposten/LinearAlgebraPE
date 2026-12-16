@@ -39,13 +39,15 @@ def main():
     var = s**2 / (len(Xc) - 1)
     print("variances along PCs:", var, " explained:", var / var.sum())
     axes = Vt.copy()                                       # rows = principal directions
-    # Fix the sign ambiguity: make each axis point toward the heavier tail (third moment)
+    # Fix the sign ambiguity: on this house model, y (PC2) and z (PC3) have negative
+    # third moments (more edge points near the floor and front door); x (PC1) is
+    # left-right symmetric, so set its sign from right-handedness (det > 0).
     coords = Xc @ axes.T
-    for k in range(3):
-        if np.mean(coords[:, k] ** 3) < 0:
+    for k in (1, 2):
+        if np.mean(coords[:, k] ** 3) > 0:
             axes[k] *= -1
     if np.linalg.det(axes) < 0:                            # keep a right-handed frame
-        axes[2] *= -1
+        axes[0] *= -1
     aligned = Xc @ axes.T                                  # coordinates in the PCA frame
     print("PC axes (rows):\n", axes)
     # Compare with the truth: the house's own x (long), y (up), z (depth) axes after the secret rotation
