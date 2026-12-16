@@ -2510,8 +2510,8 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **Augmented matrix:** $[A \mid \mathbf{b}]$, coefficients with the right-hand side attached, used in elimination.
 
 ### B
-- **Back-face culling:** Skipping triangles that face away from the camera, decided by the sign of a dot product.
 - **Back substitution:** Solving an upper-triangular system from the last equation upward.
+- **Back-face culling:** Skipping triangles that face away from the camera, decided by the sign of a dot product.
 - **Basis:** A set of vectors that spans a space and is linearly independent; every vector has exactly one recipe in it.
 - **Bias (sensor):** A constant offset a sensor reports when the true value is zero.
 - **Binet's formula:** Closed form for Fibonacci numbers, $F_n = (\varphi^n - \psi^n)/\sqrt5$, from diagonalization.
@@ -2532,8 +2532,8 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **Conjugate gradient (CG):** An iterative solver for large sparse symmetric positive definite systems.
 - **Cosine similarity:** The dot product of two vectors divided by their lengths; compares direction only.
 - **Covariance matrix:** $\frac{1}{n-1}X_c^\mathsf{T}X_c$ for centered data; symmetric, positive semidefinite.
-- **Cross-axis coupling:** A sensor axis responding partly to motion along another axis.
 - **Cross product:** $\mathbf{a}\times\mathbf{b}$ in 3D: perpendicular to both, length equal to the parallelogram area.
+- **Cross-axis coupling:** A sensor axis responding partly to motion along another axis.
 
 ### D
 - **Damped least squares:** Least squares with a small $\lambda I$ added, used to keep robot controllers stable near singular poses.
@@ -2543,8 +2543,8 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **Denavit–Hartenberg (DH) parameters:** A standard four-number-per-joint convention for robot arm transforms.
 - **Desmos:** Free browser graphing calculator, handy for dragging vectors.
 - **Determinant:** The signed area (2D) or volume (3D) scaling factor of a square matrix.
-- **Diagonalization:** Writing $A = PDP^{-1}$ with eigenvectors in $P$ and eigenvalues in $D$.
 - **Diagonal matrix:** Nonzero entries only on the main diagonal; scales each axis independently.
+- **Diagonalization:** Writing $A = PDP^{-1}$ with eigenvectors in $P$ and eigenvalues in $D$.
 - **Dimension:** The number of vectors in any basis of a space.
 - **Direct3D:** Microsoft's graphics API; traditionally uses left-handed coordinates.
 - **Dolly zoom:** A film effect that changes field of view while moving the camera to keep the subject the same size.
@@ -2614,9 +2614,9 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **Least squares:** Choosing coefficients to minimize the sum of squared residuals; a projection onto the column space.
 - **Left null space:** All $\mathbf{y}$ with $\mathbf{y}^\mathsf{T}A = \mathbf{0}$; gives the consistency conditions on $\mathbf{b}$.
 - **LinAlgError:** NumPy's exception for linear algebra failures such as a singular matrix.
+- **Linear:** Respecting addition and scaling: $T(\mathbf{u} + \mathbf{v}) = T\mathbf{u} + T\mathbf{v}$, $T(c\mathbf{u}) = cT\mathbf{u}$.
 - **Linear combination:** A sum of scaled vectors, $a\mathbf{v} + b\mathbf{w} + \cdots$.
 - **Linearly independent / dependent:** No vector in the set is a combination of the others / at least one is.
-- **Linear:** Respecting addition and scaling: $T(\mathbf{u} + \mathbf{v}) = T\mathbf{u} + T\mathbf{v}$, $T(c\mathbf{u}) = cT\mathbf{u}$.
 - **LLM (large language model):** A transformer neural network trained on text; built almost entirely from matrix multiplications.
 - **LoRA (low-rank adaptation):** Fine-tuning a large model by learning low-rank updates to its weight matrices.
 - **LU decomposition:** $PA = LU$, elimination recorded as lower and upper triangular factors.
@@ -2636,12 +2636,12 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **NDC (normalized device coordinates):** Coordinates after the perspective divide; the visible region is the cube $[-1, 1]^3$.
 - **Netflix Prize:** A 2006 to 2009 competition to improve movie-rating predictions, won by a blend of models in which matrix factorization played a central role.
 - **Nodal analysis:** Writing KCL at every circuit node to get $G\mathbf{v} = \mathbf{i}$.
-- **Normal equations:** $X^\mathsf{T}X\mathbf{c} = X^\mathsf{T}\mathbf{y}$, the least-squares condition.
-- **Normalizing:** Dividing a vector by its length to make a unit vector.
-- **Normal (surface normal):** A vector perpendicular to a surface, often from a cross product.
 - **Norm:** A measure of vector length; the 2-norm unless stated otherwise. The matrix 2-norm is $\sigma_1$.
-- **Nullity:** The dimension of the null space.
+- **Normal equations:** $X^\mathsf{T}X\mathbf{c} = X^\mathsf{T}\mathbf{y}$, the least-squares condition.
+- **Normal (surface normal):** A vector perpendicular to a surface, often from a cross product.
+- **Normalizing:** Dividing a vector by its length to make a unit vector.
 - **Null space:** All $\mathbf{x}$ with $A\mathbf{x} = \mathbf{0}$.
+- **Nullity:** The dimension of the null space.
 - **NumPy:** Python's array library; `numpy.linalg` holds its linear algebra.
 
 ### O
@@ -2675,8 +2675,8 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 
 ### R
 - **R:** A free language and environment for statistics, built on the same LAPACK linear algebra.
-- **Rank–nullity theorem:** rank + nullity = number of columns.
 - **Rank:** The number of independent columns (equals independent rows); the dimension of the column space.
+- **Rank–nullity theorem:** rank + nullity = number of columns.
 - **Recurrence (linear):** A sequence where each term is a fixed linear combination of earlier ones, like Fibonacci.
 - **Reflection:** A transformation that mirrors space; determinant $-1$.
 - **Regularization:** Adding a penalty (such as $\lambda I$ in ridge regression) to stabilize an ill-conditioned fit.
@@ -2723,8 +2723,8 @@ Rank–nullity: $r + (n - r) = n$. Solutions: particular + anything in $N(A)$.
 - **t-SNE and UMAP:** Nonlinear methods for drawing high-dimensional data in 2D, often compared with PCA.
 
 ### U
-- **Unitary matrix:** The complex version of an orthogonal matrix; describes time evolution in quantum mechanics.
 - **Unit vector:** A vector of length 1.
+- **Unitary matrix:** The complex version of an orthogonal matrix; describes time evolution in quantum mechanics.
 - **Unity and Unreal Engine:** Popular game engines; both use left-handed coordinate systems by default.
 - **Upper triangular:** All entries below the diagonal are zero.
 - **uv:** A fast Python package and project manager; used here to run scripts with their libraries.
