@@ -2083,8 +2083,8 @@ Steps 1 to 3 are Section 27 exactly. Step 4 is a change of basis (Section 14): t
 
 Two practical wrinkles, both from earlier sections:
 
-- **Signs are arbitrary** (Sections 19 and 23). Each principal axis could point either way. The script fixes each one using the data's asymmetry: it flips an axis if the cloud's third moment (skew) along it is negative. The roof makes the house top-heavy in a consistent direction, so this is a stable choice.
-- **Handedness.** After sign fixes, the three axes might form a left-handed frame (a reflection, determinant $-1$, Section 12). If so, flip the last axis to make it a proper rotation.
+- **Signs are arbitrary** (Sections 19 and 23). Each principal axis could point either way. On this house model, the floor and front door give both height ($y$) and depth ($z$) a consistent negative third moment (skew), so the script flips PC2 and PC3 whenever their skew is positive to match the model's orientation.
+- **Handedness.** Because the house is left-right symmetric along its length ($x$), its third moment along PC1 is near zero. The script sets PC1's sign using right-handedness: if the three axes have determinant $-1$ (a reflection, Section 12), flip PC1 to make a proper rotation.
 
 #### Results
 
